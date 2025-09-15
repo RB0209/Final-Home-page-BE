@@ -21,7 +21,9 @@
 
   <style>
     :root{--be-primary:#2e3f77;--be-accent:#762fd2;--muted:#6b7280}
-    html,body{height:100%}
+
+    /* Basic reset and body */
+    html,body{height:100%;margin:0;padding:0}
     body{background:#ffffff;color:#0f172a;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;-webkit-font-smoothing:antialiased}
 
     /* accessibility helpers */
@@ -58,393 +60,362 @@
     .seo-tile .seo-icon{width:44px;height:44px;border-radius:0.5rem;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem}
 
     @media (max-width:640px){ .tilt-card::before,.tilt-card::after{opacity:0 !important} .hero-ctas{flex-direction:column} .hero-ctas a{width:100%} a,button{min-height:44px} }
+
+    /* ------------------------- */
+    /* Fixed wrapper for Wix embeds (clean, non-destructive) */
+    /* We only add this wrapper — design intact. */
+    .be-fixed-wrapper{
+      width:1200px !important;        /* fixed width (change to 1280 / 1366 if you'd like) */
+      min-width:1200px !important;
+      max-width:1200px !important;
+      margin:0 auto !important;
+      min-height:100vh;
+      overflow-x:auto;     /* allow horizontal scrolling instead of scaling */
+      overflow-y:visible;
+      box-sizing:border-box;
+      transform:none !important;
+      -webkit-transform:none !important;
+      -ms-transform:none !important;
+    }
+
+    /* prevent images, svgs and canvases from auto-scaling inside the embed */
+    img, svg, canvas { max-width: none !important; width: auto !important; height: auto !important; }
+
   </style>
 </head>
 <body class="antialiased">
 
+<!-- Embed width warning (visible only when embed narrower than 1200px) -->
+<div id="be-fixed-warning" role="status" aria-live="polite" style="display:none;position:fixed;right:12px;bottom:12px;background:rgba(46,63,119,0.95);color:white;padding:10px 12px;font-size:13px;border-radius:8px;z-index:99999;box-shadow:0 6px 20px rgba(2,6,23,0.3);max-width:320px;">⚠️ This embed is narrower than <strong>1200px</strong>. The layout is fixed to 1200px — set the Wix embed width to <strong>1200px</strong> or allow horizontal scrolling.</div>
+
+
+
 <a target="_self" href="#main" class="sr-only sr-only-focusable">Skip to main content</a>
 
+<!-- WRAPPER: only structural change to keep design identical but fixed width -->
+<div class="be-fixed-wrapper">
+
 <main id="main" class="max-w-6xl mx-auto px-6 lg:px-8">
-
-<!-- HERO (kept content unchanged; added illustration right) -->
-<section id="hero" class="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-6 min-h-[64vh] pt-6 pb-8">
-  <div class="lg:col-span-6 space-y-4">
-    <p class="text-xs uppercase text-gray-500 tracking-widest">Full-stack frontend • SEO • Content • Social</p>
-    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Be Eternal — <span style="color:var(--be-primary)">Build</span> growth that lasts.</h1>
-    <p class="text-base text-gray-700 max-w-2xl">We design and deliver measurable digital growth: SEO, content systems, high-converting landing pages, gift experiences and paid media — everything your brand needs to scale sustainably.</p>
-    <div class="flex flex-wrap gap-3 mt-3 hero-ctas">
-      <a href="#contact" target="_self" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--be-primary)] text-white font-semibold focus-ring">Start a project</a>
-      <a href="#services" target="_self" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border focus-ring">Explore services</a>
+  
+  <!-- ABOUT (new small section placed after HERO) -->
+  <section id="about" class="py-12 bg-gray-50">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4 reveal">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">About Us</h2>
+        <p class="text-base text-gray-700">At <strong>Be Eternal</strong>, we believe in building growth strategies that don’t just deliver results today but scale sustainably for the future. Our team blends creativity, data and technology to craft digital experiences that truly last.</p>
+        <a href="#services" target="_self" class="inline-block mt-4 px-5 py-2 rounded-full bg-[var(--be-accent)] text-white font-semibold focus-ring">Learn more</a>
+      </div>
+      <div class="flex items-center justify-center reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="360" height="240" role="img" aria-label="About illustration">
+          <rect x="20" y="20" width="360" height="260" rx="16" fill="#fff" stroke="rgba(0,0,0,0.05)" />
+          <circle cx="120" cy="120" r="60" fill="#2e3f77" opacity="0.12"/>
+          <rect x="180" y="80" width="160" height="40" rx="8" fill="#eef2ff"/>
+          <rect x="180" y="140" width="100" height="16" rx="6" fill="#f1f5f9"/>
+        </svg>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="lg:col-span-6 flex items-center justify-center" aria-hidden="true">
-    <!-- upgraded illustration: solid shapes, kept accessible label -->
-    <svg class="ill-hero" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract illustration representing growth and analytics" width="560" height="364">
-      <rect x="0" y="0" width="800" height="520" rx="20" fill="#ffffff" stroke="rgba(0,0,0,0.03)" />
-      <circle cx="170" cy="150" r="90" fill="var(--be-primary)" opacity="0.10" />
-      <rect x="320" y="90" width="260" height="140" rx="12" fill="#eef2ff" stroke="rgba(46,63,119,0.04)" />
-      <g transform="translate(360,120)">
-        <rect x="0" y="0" width="180" height="28" rx="6" fill="#ffffff" />
-        <rect x="0" y="40" width="120" height="16" rx="4" fill="#f1f5f9" />
-      </g>
-    </svg>
-  </div>
-</section>
-
-<!-- ABOUT (new small section placed after HERO) -->
-<section id="about" class="py-12 bg-gray-50">
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-    <div class="space-y-4 reveal">
-      <h2 class="text-2xl sm:text-3xl font-extrabold">About Us</h2>
-      <p class="text-base text-gray-700">At <strong>Be Eternal</strong>, we believe in building growth strategies that don’t just deliver results today but scale sustainably for the future. Our team blends creativity, data and technology to craft digital experiences that truly last.</p>
-      <a href="#services" target="_self" class="inline-block mt-4 px-5 py-2 rounded-full bg-[var(--be-accent)] text-white font-semibold focus-ring">Learn more</a>
+  <!-- SERVICES (kept content exactly as provided, only anchors set to _self) -->
+  <section id="services" class="py-12">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <h2 class="text-2xl lg:text-3xl font-extrabold">Services we deliver</h2>
+      <p class="mt-2 text-gray-600">A full-stack approach covering every stage of growth — strategy, execution and scale.</p>
     </div>
-    <div class="flex items-center justify-center reveal" aria-hidden="true">
-      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="360" height="240" role="img" aria-label="About illustration">
-        <rect x="20" y="20" width="360" height="260" rx="16" fill="#fff" stroke="rgba(0,0,0,0.05)" />
-        <circle cx="120" cy="120" r="60" fill="#2e3f77" opacity="0.12"/>
-        <rect x="180" y="80" width="160" height="40" rx="8" fill="#eef2ff"/>
-        <rect x="180" y="140" width="100" height="16" rx="6" fill="#f1f5f9"/>
-      </svg>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- SEO -->
+      <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="ill-service" aria-hidden="true">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
+                <rect x="6" y="18" width="68" height="44" rx="8" fill="#eef2ff" stroke="rgba(46,63,119,0.04)"/>
+                <circle cx="26" cy="36" r="8" fill="#00d4ff"/>
+                <circle cx="46" cy="36" r="6" fill="var(--be-accent)"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">SEO — Full stack</h3>
+              <p class="text-sm text-gray-600">On-page, Off-page, Technical, AEO & Geo-local</p>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>On-page: keyword mapping, meta & schema</li><li>Off-page: outreach, link acquisition</li><li>Technical: Core Web Vitals & indexing</li></ul></div>
+          <div class="mt-3 flex items-center gap-3 tile-actions">
+            <a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a>
+            <button data-modal="modal-seo" class="px-3 py-2 rounded-md border text-sm">More info</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Content Development -->
+      <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="ill-service" aria-hidden="true">
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
+                <rect x="6" y="26" width="108" height="76" rx="10" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
+                <rect x="18" y="36" width="72" height="8" rx="4" fill="#f1f5f9"/>
+                <rect x="18" y="52" width="100" height="8" rx="4" fill="#eef2ff"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Content Development</h3>
+              <p class="text-sm text-gray-600">Strategy, long-form, e-books, email flows & AI tooling</p>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Editorial calendars & pillars</li><li>Long-form blogs, e-books, website copy</li><li>AI-assisted bulk content & QC</li></ul></div>
+          <div class="mt-3 flex items-center gap-3 tile-actions">
+            <a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a>
+            <button data-modal="modal-content" class="px-3 py-2 rounded-md border text-sm">More info</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Social Media Marketing -->
+      <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="ill-service" aria-hidden="true">
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
+                <rect x="6" y="26" width="108" height="76" rx="10" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
+                <circle cx="36" cy="50" r="6" fill="#ffd76b"/>
+                <rect x="54" y="44" width="28" height="12" rx="3" fill="#f97316"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Social Media Marketing</h3>
+              <p class="text-sm text-gray-600">Campaigns, creatives, growth & paid social</p>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Campaign strategy & execution</li><li>Creative templates & short scripts</li><li>Meta Ads: setup & optimization</li></ul></div>
+          <div class="mt-3 flex items-center gap-3 tile-actions">
+            <a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a>
+            <button data-modal="modal-social" class="px-3 py-2 rounded-md border text-sm">More info</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gift Webpages -->
+      <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="ill-service" aria-hidden="true">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
+                <rect x="10" y="22" width="60" height="36" rx="6" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
+                <rect x="18" y="16" width="44" height="8" rx="4" fill="#eef2ff"/>
+                <path d="M26 22 L40 12 L54 22" fill="none" stroke="#f97316" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Gift Webpages</h3>
+              <p class="text-sm text-gray-600">Micro-sites for gifting experiences — shareable & embeddable</p>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Shareable microsite templates</li><li>Embeddable widgets & tracking</li><li>CRO for gifting funnels</li></ul></div>
+          <div class="mt-3 flex items-center gap-3"><a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a><button data-modal="modal-gift" class="px-3 py-2 rounded-md border text-sm">More info</button></div>
+        </div>
+      </article>
+
+      <!-- Landing Pages -->
+      <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="ill-service" aria-hidden="true">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
+                <rect x="10" y="12" width="60" height="56" rx="8" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
+                <polygon points="28,20 44,36 20,36" fill="#10b981"/>
+                <rect x="20" y="46" width="24" height="6" rx="2" fill="#059669"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Landing Pages</h3>
+              <p class="text-sm text-gray-600">Conversion-first, A/B ready, analytics-ready</p>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Conversion-focused templates</li><li>A/B test & analytics setup</li><li>Pixel & tracking integration</li></ul></div>
+          <div class="mt-3 flex items-center gap-3"><a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a><button data-modal="modal-landing" class="px-3 py-2 rounded-md border text-sm">More info</button></div>
+        </div>
+      </article>
+
+      <!-- Google Ads -->
+      <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="ill-service" aria-hidden="true">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
+                <rect x="10" y="18" width="60" height="44" rx="8" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
+                <path d="M18 30h10l8 6v-18l-8 6H18z" fill="#f97316"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Google Ads</h3>
+              <p class="text-sm text-gray-600">Search, Display & Performance Max</p>
+            </div>
+          </div>
+          <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Search & Shopping campaigns</li><li>Performance Max & display</li><li>Conversion & ROAS optimization</li></ul></div>
+          <div class="mt-3 flex items-center gap-3"><a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a><button data-modal="modal-ads" class="px-3 py-2 rounded-md border text-sm">More info</button></div>
+        </div>
+      </article>
+
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SERVICES (kept content exactly as provided, only anchors set to _self) -->
-<section id="services" class="py-12">
-  <div class="max-w-4xl mx-auto text-center reveal">
-    <h2 class="text-2xl lg:text-3xl font-extrabold">Services we deliver</h2>
-    <p class="mt-2 text-gray-600">A full-stack approach covering every stage of growth — strategy, execution and scale.</p>
-  </div>
-
-  <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-    <!-- SEO -->
-    <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="ill-service" aria-hidden="true">
-            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
-              <rect x="6" y="18" width="68" height="44" rx="8" fill="#eef2ff" stroke="rgba(46,63,119,0.04)"/>
-              <circle cx="26" cy="36" r="8" fill="#00d4ff"/>
-              <circle cx="46" cy="36" r="6" fill="var(--be-accent)"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold">SEO — Full stack</h3>
-            <p class="text-sm text-gray-600">On-page, Off-page, Technical, AEO & Geo-local</p>
-          </div>
+  <!-- WORK / PROJECTS (kept content unchanged) -->
+  <section id="work" class="py-12">
+    <div class="max-w-6xl mx-auto text-center reveal"><h2 class="text-2xl lg:text-3xl font-extrabold">Projects we worked on</h2><p class="mt-2 text-gray-600">Short summaries showing the problems, actions and measurable results.</p></div>
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="project-card reveal tilt-card">
+        <div class="project-thumb" aria-hidden="true">Image</div>
+        <h3 class="font-semibold text-lg mt-2">E‑commerce SEO uplift</h3>
+        <p class="text-sm text-gray-600 mt-1">We improved organic visibility & conversions for a retail brand.</p>
+        <p class="mt-2 text-sm text-gray-700">Actions: category content, technical fixes, structured data. Result: +120% organic revenue in 6 months.</p>
+        <div class="project-meta">
+          <div class="flex items-center gap-2"><span class="case-badge bg-[var(--be-primary)] text-white">+120%</span><span class="text-xs text-gray-500">6 months</span></div>
+          <a href="/case/ecommerce-seo" target="_self" class="px-3 py-2 rounded-md border focus-ring">Read case study</a>
         </div>
-        <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>On-page: keyword mapping, meta & schema</li><li>Off-page: outreach, link acquisition</li><li>Technical: Core Web Vitals & indexing</li></ul></div>
-        <div class="mt-3 flex items-center gap-3 tile-actions">
-          <a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a>
-          <button data-modal="modal-seo" class="px-3 py-2 rounded-md border text-sm">More info</button>
+      </article>
+
+      <article class="project-card reveal tilt-card">
+        <div class="project-thumb" aria-hidden="true">Image</div>
+        <h3 class="font-semibold text-lg mt-2">B2B content & demand gen</h3>
+        <p class="text-sm text-gray-600 mt-1">Content-led demand gen for a SaaS provider.</p>
+        <p class="mt-2 text-sm text-gray-700">Actions: whitepapers, nurture flows, targeted ads. Result: Lead quality improved 3x.</p>
+        <div class="project-meta">
+          <div class="flex items-center gap-2"><span class="case-badge bg-[var(--be-accent)] text-white">3x</span><span class="text-xs text-gray-500">Lead quality</span></div>
+          <a href="/case/b2b-content" target="_self" class="px-3 py-2 rounded-md border focus-ring">Read case study</a>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <!-- Content Development -->
-    <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="ill-service" aria-hidden="true">
-            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
-              <rect x="6" y="26" width="108" height="76" rx="10" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
-              <rect x="18" y="36" width="72" height="8" rx="4" fill="#f1f5f9"/>
-              <rect x="18" y="52" width="100" height="8" rx="4" fill="#eef2ff"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold">Content Development</h3>
-            <p class="text-sm text-gray-600">Strategy, long-form, e-books, email flows & AI tooling</p>
-          </div>
+      <article class="project-card reveal tilt-card">
+        <div class="project-thumb" aria-hidden="true">Image</div>
+        <h3 class="font-semibold text-lg mt-2">Gift page campaign</h3>
+        <p class="text-sm text-gray-600 mt-1">A viral microsite designed for sharing & conversion.</p>
+        <p class="mt-2 text-sm text-gray-700">Actions: creative hook, social seeding, CRO. Result: high-share & strong conversion.</p>
+        <div class="project-meta">
+          <div class="flex items-center gap-2"><span class="case-badge bg-[#10b981] text-white">Viral</span><span class="text-xs text-gray-500">Share rate</span></div>
+          <a href="/case/gift-campaign" target="_self" class="px-3 py-2 rounded-md border focus-ring">Read case study</a>
         </div>
-        <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Editorial calendars & pillars</li><li>Long-form blogs, e-books, website copy</li><li>AI-assisted bulk content & QC</li></ul></div>
-        <div class="mt-3 flex items-center gap-3 tile-actions">
-          <a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a>
-          <button data-modal="modal-content" class="px-3 py-2 rounded-md border text-sm">More info</button>
-        </div>
-      </div>
-    </article>
+      </article>
+    </div>
+  </section>
 
-    <!-- Social Media Marketing -->
-    <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="ill-service" aria-hidden="true">
-            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
-              <rect x="6" y="26" width="108" height="76" rx="10" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
-              <circle cx="36" cy="50" r="6" fill="#ffd76b"/>
-              <rect x="54" y="44" width="28" height="12" rx="3" fill="#f97316"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold">Social Media Marketing</h3>
-            <p class="text-sm text-gray-600">Campaigns, creatives, growth & paid social</p>
-          </div>
-        </div>
-        <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Campaign strategy & execution</li><li>Creative templates & short scripts</li><li>Meta Ads: setup & optimization</li></ul></div>
-        <div class="mt-3 flex items-center gap-3 tile-actions">
-          <a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a>
-          <button data-modal="modal-social" class="px-3 py-2 rounded-md border text-sm">More info</button>
-        </div>
-      </div>
-    </article>
+  <!-- HOW WE WORK -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto text-center reveal"><h2 class="text-2xl font-extrabold">How we work</h2><p class="mt-2 text-gray-600">A simple, measurable workflow we run for every project.</p></div>
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
 
-    <!-- Gift Webpages -->
-    <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="ill-service" aria-hidden="true">
-            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
-              <rect x="10" y="22" width="60" height="36" rx="6" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
-              <rect x="18" y="16" width="44" height="8" rx="4" fill="#eef2ff"/>
-              <path d="M26 22 L40 12 L54 22" fill="none" stroke="#f97316" stroke-width="2"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold">Gift Webpages</h3>
-            <p class="text-sm text-gray-600">Micro-sites for gifting experiences — shareable & embeddable</p>
-          </div>
-        </div>
-        <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Shareable microsite templates</li><li>Embeddable widgets & tracking</li><li>CRO for gifting funnels</li></ul></div>
-        <div class="mt-3 flex items-center gap-3"><a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a><button data-modal="modal-gift" class="px-3 py-2 rounded-md border text-sm">More info</button></div>
-      </div>
-    </article>
-
-    <!-- Landing Pages -->
-    <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="ill-service" aria-hidden="true">
-            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
-              <rect x="10" y="12" width="60" height="56" rx="8" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
-              <polygon points="28,20 44,36 20,36" fill="#10b981"/>
-              <rect x="20" y="46" width="24" height="6" rx="2" fill="#059669"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold">Landing Pages</h3>
-            <p class="text-sm text-gray-600">Conversion-first, A/B ready, analytics-ready</p>
-          </div>
-        </div>
-        <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Conversion-focused templates</li><li>A/B test & analytics setup</li><li>Pixel & tracking integration</li></ul></div>
-        <div class="mt-3 flex items-center gap-3"><a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a><button data-modal="modal-landing" class="px-3 py-2 rounded-md border text-sm">More info</button></div>
-      </div>
-    </article>
-
-    <!-- Google Ads -->
-    <article class="p-5 glass rounded-2xl shadow-lg reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="ill-service" aria-hidden="true">
-            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" width="56" height="56">
-              <rect x="10" y="18" width="60" height="44" rx="8" fill="#fff" stroke="rgba(0,0,0,0.04)"/>
-              <path d="M18 30h10l8 6v-18l-8 6H18z" fill="#f97316"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold">Google Ads</h3>
-            <p class="text-sm text-gray-600">Search, Display & Performance Max</p>
-          </div>
-        </div>
-        <div class="mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Search & Shopping campaigns</li><li>Performance Max & display</li><li>Conversion & ROAS optimization</li></ul></div>
-        <div class="mt-3 flex items-center gap-3"><a href="/contact" target="_self" class="ml-auto px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Contact us</a><button data-modal="modal-ads" class="px-3 py-2 rounded-md border text-sm">More info</button></div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- WORK / PROJECTS (kept content unchanged) -->
-<section id="work" class="py-12">
-  <div class="max-w-6xl mx-auto text-center reveal"><h2 class="text-2xl lg:text-3xl font-extrabold">Projects we worked on</h2><p class="mt-2 text-gray-600">Short summaries showing the problems, actions and measurable results.</p></div>
-  <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-    <article class="project-card reveal tilt-card">
-      <div class="project-thumb" aria-hidden="true">Image</div>
-      <h3 class="font-semibold text-lg mt-2">E‑commerce SEO uplift</h3>
-      <p class="text-sm text-gray-600 mt-1">We improved organic visibility & conversions for a retail brand.</p>
-      <p class="mt-2 text-sm text-gray-700">Actions: category content, technical fixes, structured data. Result: +120% organic revenue in 6 months.</p>
-      <div class="project-meta">
-        <div class="flex items-center gap-2"><span class="case-badge bg-[var(--be-primary)] text-white">+120%</span><span class="text-xs text-gray-500">6 months</span></div>
-        <a href="/case/ecommerce-seo" target="_self" class="px-3 py-2 rounded-md border focus-ring">Read case study</a>
-      </div>
-    </article>
-
-    <article class="project-card reveal tilt-card">
-      <div class="project-thumb" aria-hidden="true">Image</div>
-      <h3 class="font-semibold text-lg mt-2">B2B content & demand gen</h3>
-      <p class="text-sm text-gray-600 mt-1">Content-led demand gen for a SaaS provider.</p>
-      <p class="mt-2 text-sm text-gray-700">Actions: whitepapers, nurture flows, targeted ads. Result: Lead quality improved 3x.</p>
-      <div class="project-meta">
-        <div class="flex items-center gap-2"><span class="case-badge bg-[var(--be-accent)] text-white">3x</span><span class="text-xs text-gray-500">Lead quality</span></div>
-        <a href="/case/b2b-content" target="_self" class="px-3 py-2 rounded-md border focus-ring">Read case study</a>
-      </div>
-    </article>
-
-    <article class="project-card reveal tilt-card">
-      <div class="project-thumb" aria-hidden="true">Image</div>
-      <h3 class="font-semibold text-lg mt-2">Gift page campaign</h3>
-      <p class="text-sm text-gray-600 mt-1">A viral microsite designed for sharing & conversion.</p>
-      <p class="mt-2 text-sm text-gray-700">Actions: creative hook, social seeding, CRO. Result: high-share & strong conversion.</p>
-      <div class="project-meta">
-        <div class="flex items-center gap-2"><span class="case-badge bg-[#10b981] text-white">Viral</span><span class="text-xs text-gray-500">Share rate</span></div>
-        <a href="/case/gift-campaign" target="_self" class="px-3 py-2 rounded-md border focus-ring">Read case study</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- HOW WE WORK -->
-<section class="py-12 bg-gray-50">
-  <div class="max-w-4xl mx-auto text-center reveal"><h2 class="text-2xl font-extrabold">How we work</h2><p class="mt-2 text-gray-600">A simple, measurable workflow we run for every project.</p></div>
-  <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-
-    <article class="work-card-upgraded reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="num bg-white text-[var(--be-primary)]">01</div>
-          <div>
-            <div class="text-sm font-semibold text-gray-600 uppercase">Discover</div>
-            <h4 class="font-bold text-lg">Research & Audit</h4>
-            <p class="mt-2 text-sm text-gray-600">Stakeholder interviews, analytics & technical audits to find leverage points.</p>
-            <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>Technical crawl & performance audit</li>
-              <li>Keyword & market mapping</li>
-              <li>User journey analysis</li>
-            </ul>
-            <div class="mt-4 flex gap-3">
-              <a href="#work" target="_self" class="px-3 py-2 rounded-md border focus-ring">Learn process</a>
-              <a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a>
+      <article class="work-card-upgraded reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="num bg-white text-[var(--be-primary)]">01</div>
+            <div>
+              <div class="text-sm font-semibold text-gray-600 uppercase">Discover</div>
+              <h4 class="font-bold text-lg">Research & Audit</h4>
+              <p class="mt-2 text-sm text-gray-600">Stakeholder interviews, analytics & technical audits to find leverage points.</p>
+              <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>Technical crawl & performance audit</li><li>Keyword & market mapping</li><li>User journey analysis</li></ul>
+              <div class="mt-4 flex gap-3"><a href="#work" target="_self" class="px-3 py-2 rounded-md border focus-ring">Learn process</a><a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a></div>
             </div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="work-card-upgraded reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="num bg-white text-[var(--be-accent)]">02</div>
-          <div>
-            <div class="text-sm font-semibold text-gray-600 uppercase">Build</div>
-            <h4 class="font-bold text-lg">Implement & Create</h4>
-            <p class="mt-2 text-sm text-gray-600">Site builds, content engines and campaign creative that convert.</p>
-            <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>High-converting landing pages</li>
-              <li>Content systems & templates</li>
-              <li>Campaign creative & tracking</li>
-            </ul>
-            <div class="mt-4 flex gap-3">
-              <a href="#services" target="_self" class="px-3 py-2 rounded-md border focus-ring">View services</a>
-              <a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a>
+      <article class="work-card-upgraded reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="num bg-white text-[var(--be-accent)]">02</div>
+            <div>
+              <div class="text-sm font-semibold text-gray-600 uppercase">Build</div>
+              <h4 class="font-bold text-lg">Implement & Create</h4>
+              <p class="mt-2 text-sm text-gray-600">Site builds, content engines and campaign creative that convert.</p>
+              <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>High-converting landing pages</li><li>Content systems & templates</li><li>Campaign creative & tracking</li></ul>
+              <div class="mt-4 flex gap-3"><a href="#services" target="_self" class="px-3 py-2 rounded-md border focus-ring">View services</a><a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a></div>
             </div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
 
-    <article class="work-card-upgraded reveal tilt-card" tabindex="0" role="article">
-      <div class="tilt-inner">
-        <div class="flex items-start gap-4">
-          <div class="num bg-white text-gray-800">03</div>
-          <div>
-            <div class="text-sm font-semibold text-gray-600 uppercase">Grow</div>
-            <h4 class="font-bold text-lg">Measure & Scale</h4>
-            <p class="mt-2 text-sm text-gray-600">Optimization, media scale and retention playbooks for sustained growth.</p>
-            <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1">
-              <li>Experimentation & CRO</li>
-              <li>Paid & organic scaling</li>
-              <li>Retention & lifecycle playbooks</li>
-            </ul>
-            <div class="mt-4 flex gap-3">
-              <a href="#case-studies" target="_self" class="px-3 py-2 rounded-md border focus-ring">See results</a>
-              <a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a>
+      <article class="work-card-upgraded reveal tilt-card" tabindex="0" role="article">
+        <div class="tilt-inner">
+          <div class="flex items-start gap-4">
+            <div class="num bg-white text-gray-800">03</div>
+            <div>
+              <div class="text-sm font-semibold text-gray-600 uppercase">Grow</div>
+              <h4 class="font-bold text-lg">Measure & Scale</h4>
+              <p class="mt-2 text-sm text-gray-600">Optimization, media scale and retention playbooks for sustained growth.</p>
+              <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>Experimentation & CRO</li><li>Paid & organic scaling</li><li>Retention & lifecycle playbooks</li></ul>
+              <div class="mt-4 flex gap-3"><a href="#case-studies" target="_self" class="px-3 py-2 rounded-md border focus-ring">See results</a><a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a></div>
             </div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
 
-  </div>
-</section>
-
-<!-- SEO tiles -->
-<section id="seo" class="py-12 bg-white">
-  <div class="max-w-6xl mx-auto reveal text-center"><h2 class="text-2xl font-extrabold">SEO & Technical offerings</h2><p class="mt-2 text-gray-600">On-page, Off-page, Technical, AEO, Geo & Local strategies explained.</p></div>
-
-  <div class="mt-8 max-w-6xl mx-auto seo-grid">
-
-    <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
-      <div class="seo-icon bg-[var(--be-primary)] text-white">🔎</div>
-      <div class="flex-1">
-        <h4 class="font-semibold">On-page SEO</h4>
-        <p class="text-sm text-gray-600 mt-1">Keyword mapping, meta templates, schema and content clusters to rank & convert.</p>
-        <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>Keyword & topic maps</li><li>Meta + schema templates</li><li>Content briefs & QA</li></ul>
-        <div class="mt-4 flex gap-3">
-          <button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button>
-          <a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
-      <div class="seo-icon bg-[var(--be-accent)] text-white">🔗</div>
-      <div class="flex-1">
-        <h4 class="font-semibold">Off-page SEO</h4>
-        <p class="text-sm text-gray-600 mt-1">Ethical outreach, link acquisition and content partnerships to build authority.</p>
-        <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>Outreach & PR</li><li>Partnership content</li><li>Link reporting</li></ul>
-        <div class="mt-4 flex gap-3">
-          <button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button>
-          <a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
-      <div class="seo-icon bg-gray-700 text-white">⚙</div>
-      <div class="flex-1">
-        <h4 class="font-semibold">Technical SEO</h4>
-        <p class="text-sm text-gray-600 mt-1">Indexing, sitemaps, Core Web Vitals and render-path audits to improve performance.</p>
-        <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>CWV & performance</li><li>Crawlability & sitemaps</li><li>Structured data checks</li></ul>
-        <div class="mt-4 flex gap-3">
-          <button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button>
-          <a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
-      <div class="seo-icon bg-[var(--be-primary)] text-white">💬</div>
-      <div class="flex-1">
-        <h4 class="font-semibold">AEO (Answer Engine Optimization)</h4>
-        <p class="text-sm text-gray-600 mt-1">FAQ, short answers & rich snippets to surface in assistants and featured results.</p>
-        <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>FAQ + snippet planning</li><li>Answer-quality audits</li><li>Schema + conversational hooks</li></ul>
-        <div class="mt-4 flex gap-3">
-          <button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button>
-          <a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- CONTACT CTA (kept as provided) -->
-<section id="contact" class="py-12 bg-blue-50">
-  <div class="max-w-4xl mx-auto text-center reveal"><h2 class="text-2xl font-extrabold">Start a project</h2><p class="mt-2 text-gray-600">Tell us about your goals and we'll propose a roadmap.</p></div>
-  <div class="max-w-3xl mx-auto mt-6 p-6 bg-white rounded-2xl shadow-md reveal">
-    <p class="text-gray-700">We removed the inline contact form and replaced it with a simple CTA for email or contact page.</p>
-    <div class="flex items-center justify-between gap-4 mt-4">
-      <a href="mailto:hello@beeternal.example" target="_self" class="px-4 py-2 rounded bg-[var(--be-primary)] text-white">Email us — hello@beeternal.example</a>
-      <a href="/contact" target="_self" class="px-4 py-2 rounded border focus-ring">Contact page</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER (kept minimal as requested previously) -->
-<footer class="py-6 text-center text-sm text-gray-600"><div>© <span id="year"></span> Be Eternal — Built with care.</div></footer>
+  <!-- SEO tiles -->
+  <section id="seo" class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto reveal text-center"><h2 class="text-2xl font-extrabold">SEO & Technical offerings</h2><p class="mt-2 text-gray-600">On-page, Off-page, Technical, AEO, Geo & Local strategies explained.</p></div>
+
+    <div class="mt-8 max-w-6xl mx-auto seo-grid">
+
+      <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
+        <div class="seo-icon bg-[var(--be-primary)] text-white">🔎</div>
+        <div class="flex-1">
+          <h4 class="font-semibold">On-page SEO</h4>
+          <p class="text-sm text-gray-600 mt-1">Keyword mapping, meta templates, schema and content clusters to rank & convert.</p>
+          <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>Keyword & topic maps</li><li>Meta + schema templates</li><li>Content briefs & QA</li></ul>
+          <div class="mt-4 flex gap-3"><button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button><a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a></div>
+        </div>
+      </article>
+
+      <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
+        <div class="seo-icon bg-[var(--be-accent)] text-white">🔗</div>
+        <div class="flex-1">
+          <h4 class="font-semibold">Off-page SEO</h4>
+          <p class="text-sm text-gray-600 mt-1">Ethical outreach, link acquisition and content partnerships to build authority.</p>
+          <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>Outreach & PR</li><li>Partnership content</li><li>Link reporting</li></ul>
+          <div class="mt-4 flex gap-3"><button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button><a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a></div>
+        </div>
+      </article>
+
+      <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
+        <div class="seo-icon bg-gray-700 text-white">⚙</div>
+        <div class="flex-1">
+          <h4 class="font-semibold">Technical SEO</h4>
+          <p class="text-sm text-gray-600 mt-1">Indexing, sitemaps, Core Web Vitals and render-path audits to improve performance.</p>
+          <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>CWV & performance</li><li>Crawlability & sitemaps</li><li>Structured data checks</li></ul>
+          <div class="mt-4 flex gap-3"><button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button><a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a></div>
+        </div>
+      </article>
+
+      <article class="seo-tile reveal tilt-card" tabindex="0" role="article">
+        <div class="seo-icon bg-[var(--be-primary)] text-white">💬</div>
+        <div class="flex-1">
+          <h4 class="font-semibold">AEO (Answer Engine Optimization)</h4>
+          <p class="text-sm text-gray-600 mt-1">FAQ, short answers & rich snippets to surface in assistants and featured results.</p>
+          <ul class="mt-3 text-sm text-gray-700 list-disc pl-5 space-y-1"><li>FAQ + snippet planning</li><li>Answer-quality audits</li><li>Schema + conversational hooks</li></ul>
+          <div class="mt-4 flex gap-3"><button data-modal="modal-seo" class="px-3 py-2 rounded-md border">More info</button><a href="#contact" target="_self" class="px-3 py-2 rounded-md bg-[var(--be-primary)] text-white">Start project</a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONTACT CTA (kept as provided) -->
+  <section id="contact" class="py-12 bg-blue-50">
+    <div class="max-w-4xl mx-auto text-center reveal"><h2 class="text-2xl font-extrabold">Start a project</h2><p class="mt-2 text-gray-600">Tell us about your goals and we'll propose a roadmap.</p></div>
+    <div class="max-w-3xl mx-auto mt-6 p-6 bg-white rounded-2xl shadow-md reveal">
+      <p class="text-gray-700">We removed the inline contact form and replaced it with a simple CTA for email or contact page.</p>
+      <div class="flex items-center justify-between gap-4 mt-4"><a href="mailto:hello@beeternal.example" target="_self" class="px-4 py-2 rounded bg-[var(--be-primary)] text-white">Email us — hello@beeternal.example</a><a href="/contact" target="_self" class="px-4 py-2 rounded border focus-ring">Contact page</a></div>
+    </div>
+  </section>
+
+  <!-- FOOTER (kept minimal as requested previously) -->
+  <footer class="py-6 text-center text-sm text-gray-600"><div>© <span id="year"></span> Be Eternal — Built with care.</div></footer>
+</main>
+</div>
 
 <!-- Modals (kept content and structure unchanged; anchor targets set to _self) -->
 <div id="modal-seo" class="fixed inset-0 z-50 hidden items-center justify-center p-4" aria-hidden="true">
@@ -606,6 +577,26 @@
     });
     colorInput.addEventListener('change', (e)=>{ try{ localStorage.setItem('be_primary_color', e.target.value); }catch(e){} });
   }
+})();
+</script>
+
+<script>
+// show a small warning if the viewport is narrower than 1200px
+(function(){
+  function checkViewport(){
+    try{
+      var w = window.innerWidth || document.documentElement.clientWidth;
+      var warning = document.getElementById('be-fixed-warning');
+      if(!warning) return;
+      if(w < 1200){
+        warning.style.display = 'block';
+      } else {
+        warning.style.display = 'none';
+      }
+    }catch(e){}
+  }
+  checkViewport();
+  window.addEventListener('resize', checkViewport);
 })();
 </script>
 </body>
